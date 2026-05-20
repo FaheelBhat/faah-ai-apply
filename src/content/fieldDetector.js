@@ -20,19 +20,19 @@ const FIELD_PATTERNS = {
     score: { label: 10, placeholder: 5, ariaLabel: 8, name: 6, id: 4 },
   },
   phone: {
-    patterns: ['phone', 'mobile', 'telephone', 'cell', 'contact number', 'phone number'],
+    patterns: ['phone', 'mobile', 'telephone', 'cell', 'contact number', 'phone number', 'whatsapp', 'contact no', 'mobile no', 'mobile number', 'tel', 'phone no'],
     score: { label: 10, placeholder: 5, ariaLabel: 8, name: 6, id: 4 },
   },
   address: {
-    patterns: ['address', 'street address', 'mailing address', 'street'],
+    patterns: ['address', 'street address', 'mailing address', 'street', 'address line 1', 'address 1', 'permanent address', 'home address', 'residential address', 'current address'],
     score: { label: 10, placeholder: 5, ariaLabel: 8, name: 6, id: 4 },
   },
   city: {
-    patterns: ['city', 'town'],
+    patterns: ['city', 'town', 'city town', 'city / town', 'current city'],
     score: { label: 10, placeholder: 5, ariaLabel: 8, name: 6, id: 4 },
   },
   state: {
-    patterns: ['state', 'province', 'territory', 'region', 'state territory province'],
+    patterns: ['state', 'province', 'territory', 'region', 'state region', 'state / region', 'state territory province'],
     score: { label: 10, placeholder: 5, ariaLabel: 8, name: 6, id: 4 },
   },
   postalCode: {
@@ -80,7 +80,7 @@ const FIELD_PATTERNS = {
     score: { label: 10, placeholder: 5, ariaLabel: 8, name: 6, id: 4 },
   },
   skills: {
-    patterns: ['skills', 'key skills', 'technical skills', 'core skills'],
+    patterns: ['skills', 'key skills', 'technical skills', 'core skills', 'primary skills', 'skill set', 'skillset', 'it skills', 'tech skills', 'hard skills'],
     score: { label: 10, placeholder: 5, ariaLabel: 8, name: 6, id: 4 },
   },
   experience: {
@@ -88,15 +88,19 @@ const FIELD_PATTERNS = {
     score: { label: 10, placeholder: 5, ariaLabel: 8, name: 6, id: 4 },
   },
   education: {
-    patterns: ['education attainment', 'education level', 'highest education', 'education'],
+    patterns: ['education attainment', 'education level', 'highest education', 'highest qualification', 'qualification', 'education', 'academic qualification'],
+    score: { label: 10, placeholder: 5, ariaLabel: 8, name: 6, id: 4 },
+  },
+  preferredLocation: {
+    patterns: ['preferred location', 'desired location', 'location preference', 'preferred city', 'preferred work location'],
     score: { label: 10, placeholder: 5, ariaLabel: 8, name: 6, id: 4 },
   },
   school: {
-    patterns: ['school', 'university', 'college', 'institute', 'institution', 'school university'],
+    patterns: ['school', 'university', 'college', 'institute', 'institution', 'school university', 'college name', 'university name', 'institute name', 'institution name', 'alma mater'],
     score: { label: 10, placeholder: 5, ariaLabel: 8, name: 6, id: 4 },
   },
   major: {
-    patterns: ['major', 'subject', 'field of study', 'discipline', 'specialization', 'course', 'major subject'],
+    patterns: ['major', 'subject', 'field of study', 'discipline', 'specialization', 'course', 'major subject', 'branch', 'stream', 'concentration', 'department', 'area of study', 'focus area'],
     score: { label: 10, placeholder: 5, ariaLabel: 8, name: 6, id: 4 },
   },
   currentCompany: {
@@ -104,23 +108,31 @@ const FIELD_PATTERNS = {
     score: { label: 10, placeholder: 5, ariaLabel: 8, name: 6, id: 4 },
   },
   currentRole: {
-    patterns: ['current role', 'current title', 'job title', 'current position', 'designation', 'role', 'position title'],
+    patterns: ['current role', 'current title', 'job title', 'current position', 'designation', 'current designation', 'role', 'position title'],
     score: { label: 10, placeholder: 5, ariaLabel: 8, name: 6, id: 4 },
   },
   yearsOfExperience: {
-    patterns: ['years of experience', 'total experience', 'yoe', 'years experience', 'how many years'],
+    patterns: ['years of experience', 'total experience', 'yoe', 'years experience', 'how many years', 'total work experience', 'work experience', 'experience years'],
+    score: { label: 10, placeholder: 5, ariaLabel: 8, name: 6, id: 4 },
+  },
+  currentCTC: {
+    patterns: ['current ctc', 'current salary', 'present salary', 'current compensation', 'annual salary', 'current annual'],
+    score: { label: 10, placeholder: 5, ariaLabel: 8, name: 6, id: 4 },
+  },
+  expectedCTC: {
+    patterns: ['expected ctc', 'expected salary', 'salary expectation', 'desired salary', 'desired ctc', 'expected compensation', 'expected annual'],
     score: { label: 10, placeholder: 5, ariaLabel: 8, name: 6, id: 4 },
   },
   salaryExpectations: {
-    patterns: ['salary', 'expected salary', 'salary expectation', 'compensation', 'ctc', 'expected ctc', 'desired salary'],
+    patterns: ['salary', 'compensation', 'ctc', 'pay'],
     score: { label: 10, placeholder: 5, ariaLabel: 8, name: 6, id: 4 },
   },
   noticePeriod: {
-    patterns: ['notice period', 'notice', 'joining time', 'when can you start', 'enter number'],
+    patterns: ['notice period', 'notice', 'joining time', 'when can you start', 'enter number', 'notice period days', 'availability'],
     score: { label: 10, placeholder: 5, ariaLabel: 8, name: 6, id: 4 },
   },
   workAuthorization: {
-    patterns: ['work authorization', 'authorized to work', 'visa status', 'sponsorship', 'right to work', 'work permit'],
+    patterns: ['work authorization', 'authorized to work', 'visa status', 'sponsorship', 'right to work', 'work permit', 'legally authorized', 'citizenship status', 'sponsorship required'],
     score: { label: 10, placeholder: 5, ariaLabel: 8, name: 6, id: 4 },
   },
   certifications: {
@@ -141,6 +153,256 @@ const FIELD_PATTERNS = {
   },
   website: {
     patterns: ['website', 'web site', 'website url', 'personal url'],
+    score: { label: 10, placeholder: 5, ariaLabel: 8, name: 6, id: 4 },
+  },
+
+  // === EXTENDED PERSONAL ===
+  nickname: {
+    patterns: ['nickname', 'preferred name', 'display name', 'known as', 'goes by', 'nick name'],
+    score: { label: 10, placeholder: 5, ariaLabel: 8, name: 6, id: 4 },
+  },
+  alternateEmail: {
+    patterns: ['alternate email', 'secondary email', 'other email', 'backup email', 'alt email', 'work email', 'personal email'],
+    score: { label: 10, placeholder: 5, ariaLabel: 8, name: 6, id: 4 },
+  },
+  alternatePhone: {
+    patterns: ['alternate phone', 'secondary phone', 'other phone', 'backup phone', 'emergency contact', 'secondary contact', 'alternate mobile'],
+    score: { label: 10, placeholder: 5, ariaLabel: 8, name: 6, id: 4 },
+  },
+  age: {
+    patterns: ['age', 'your age', 'current age'],
+    score: { label: 10, placeholder: 5, ariaLabel: 8, name: 6, id: 4 },
+  },
+  pronouns: {
+    patterns: ['pronouns', 'preferred pronouns', 'gender pronouns', 'your pronouns'],
+    score: { label: 10, placeholder: 5, ariaLabel: 8, name: 6, id: 4 },
+  },
+  maritalStatus: {
+    patterns: ['marital status', 'marriage status', 'married single', 'relationship status'],
+    score: { label: 10, placeholder: 5, ariaLabel: 8, name: 6, id: 4 },
+  },
+  nationality: {
+    patterns: ['nationality', 'national origin', 'citizen of', 'citizenship'],
+    score: { label: 10, placeholder: 5, ariaLabel: 8, name: 6, id: 4 },
+  },
+
+  // === EXTENDED ADDRESS ===
+  addressLine2: {
+    patterns: ['address line 2', 'address 2', 'apt', 'suite', 'apartment', 'unit', 'floor', 'building'],
+    score: { label: 10, placeholder: 5, ariaLabel: 8, name: 6, id: 4 },
+  },
+  landmark: {
+    patterns: ['landmark', 'nearby landmark', 'near by', 'nearest landmark'],
+    score: { label: 10, placeholder: 5, ariaLabel: 8, name: 6, id: 4 },
+  },
+  hometown: {
+    patterns: ['hometown', 'home town', 'native place', 'native city', 'origin city'],
+    score: { label: 10, placeholder: 5, ariaLabel: 8, name: 6, id: 4 },
+  },
+  timezone: {
+    patterns: ['timezone', 'time zone', 'your timezone', 'preferred timezone'],
+    score: { label: 10, placeholder: 5, ariaLabel: 8, name: 6, id: 4 },
+  },
+
+  // === EXTENDED PROFESSIONAL LINKS ===
+  behance: {
+    patterns: ['behance', 'behance url', 'behance portfolio', 'behance profile'],
+    score: { label: 10, placeholder: 5, ariaLabel: 8, name: 6, id: 4 },
+  },
+  dribbble: {
+    patterns: ['dribbble', 'dribble', 'dribbble url', 'dribbble profile'],
+    score: { label: 10, placeholder: 5, ariaLabel: 8, name: 6, id: 4 },
+  },
+  kaggle: {
+    patterns: ['kaggle', 'kaggle url', 'kaggle profile'],
+    score: { label: 10, placeholder: 5, ariaLabel: 8, name: 6, id: 4 },
+  },
+  medium: {
+    patterns: ['medium', 'medium blog', 'medium url', 'blog url', 'blog'],
+    score: { label: 10, placeholder: 5, ariaLabel: 8, name: 6, id: 4 },
+  },
+  devto: {
+    patterns: ['dev.to', 'devto', 'dev profile', 'dev blog'],
+    score: { label: 10, placeholder: 5, ariaLabel: 8, name: 6, id: 4 },
+  },
+  stackoverflow: {
+    patterns: ['stackoverflow', 'stack overflow', 'so profile', 'stackoverflow url'],
+    score: { label: 10, placeholder: 5, ariaLabel: 8, name: 6, id: 4 },
+  },
+  leetcode: {
+    patterns: ['leetcode', 'leet code', 'leetcode profile', 'leetcode url'],
+    score: { label: 10, placeholder: 5, ariaLabel: 8, name: 6, id: 4 },
+  },
+  hackerrank: {
+    patterns: ['hackerrank', 'hacker rank', 'hackerrank profile', 'hackerrank url'],
+    score: { label: 10, placeholder: 5, ariaLabel: 8, name: 6, id: 4 },
+  },
+  codechef: {
+    patterns: ['codechef', 'code chef', 'codechef profile'],
+    score: { label: 10, placeholder: 5, ariaLabel: 8, name: 6, id: 4 },
+  },
+  codeforces: {
+    patterns: ['codeforces', 'code forces', 'codeforces profile'],
+    score: { label: 10, placeholder: 5, ariaLabel: 8, name: 6, id: 4 },
+  },
+  youtube: {
+    patterns: ['youtube', 'youtube channel', 'youtube url', 'yt channel'],
+    score: { label: 10, placeholder: 5, ariaLabel: 8, name: 6, id: 4 },
+  },
+
+  // === EXTENDED EDUCATION ===
+  degree: {
+    patterns: ['degree', 'degree type', 'degree name', 'academic degree', 'qualification degree', 'degree title'],
+    score: { label: 10, placeholder: 5, ariaLabel: 8, name: 6, id: 4 },
+  },
+  cgpa: {
+    patterns: ['cgpa', 'gpa', 'grade point', 'cpi', 'sgpa', 'cumulative gpa', 'grade point average'],
+    score: { label: 10, placeholder: 5, ariaLabel: 8, name: 6, id: 4 },
+  },
+  percentage: {
+    patterns: ['percentage', 'percent', 'marks percentage', 'score', 'aggregate', 'marks obtained'],
+    score: { label: 10, placeholder: 5, ariaLabel: 8, name: 6, id: 4 },
+  },
+  graduationYear: {
+    patterns: ['graduation year', 'passing year', 'year of graduation', 'year of passing', 'completion year', 'batch', 'pass out year'],
+    score: { label: 10, placeholder: 5, ariaLabel: 8, name: 6, id: 4 },
+  },
+  achievements: {
+    patterns: ['achievements', 'accomplishments', 'awards', 'honors', 'recognition', 'accolades'],
+    score: { label: 10, placeholder: 5, ariaLabel: 8, name: 6, id: 4 },
+  },
+
+  // === EXTENDED EXPERIENCE ===
+  employmentType: {
+    patterns: ['employment type', 'job type', 'work type', 'type of employment', 'full time part time', 'contract permanent'],
+    score: { label: 10, placeholder: 5, ariaLabel: 8, name: 6, id: 4 },
+  },
+  experienceMonths: {
+    patterns: ['experience months', 'months experience', 'months of experience', 'total months'],
+    score: { label: 10, placeholder: 5, ariaLabel: 8, name: 6, id: 4 },
+  },
+  responsibilities: {
+    patterns: ['responsibilities', 'duties', 'job responsibilities', 'key responsibilities', 'job duties', 'role description'],
+    score: { label: 10, placeholder: 5, ariaLabel: 8, name: 6, id: 4 },
+  },
+
+  // === EXTENDED SKILLS ===
+  softSkills: {
+    patterns: ['soft skills', 'interpersonal skills', 'people skills', 'communication skills', 'leadership skills'],
+    score: { label: 10, placeholder: 5, ariaLabel: 8, name: 6, id: 4 },
+  },
+  programmingLanguages: {
+    patterns: ['programming languages', 'coding languages', 'programming skills', 'languages known', 'coding skills'],
+    score: { label: 10, placeholder: 5, ariaLabel: 8, name: 6, id: 4 },
+  },
+  frameworks: {
+    patterns: ['frameworks', 'libraries', 'tech stack', 'technology stack', 'frameworks used'],
+    score: { label: 10, placeholder: 5, ariaLabel: 8, name: 6, id: 4 },
+  },
+  tools: {
+    patterns: ['tools', 'developer tools', 'software tools', 'tools used', 'software used', 'devops tools'],
+    score: { label: 10, placeholder: 5, ariaLabel: 8, name: 6, id: 4 },
+  },
+
+  // === JOB PREFERENCES ===
+  relocation: {
+    patterns: ['relocation', 'willing to relocate', 'open to relocation', 'relocate', 'can you relocate'],
+    score: { label: 10, placeholder: 5, ariaLabel: 8, name: 6, id: 4 },
+  },
+  workMode: {
+    patterns: ['work mode', 'working mode', 'remote hybrid onsite', 'remote work', 'work from home', 'wfh', 'hybrid', 'onsite'],
+    score: { label: 10, placeholder: 5, ariaLabel: 8, name: 6, id: 4 },
+  },
+  shiftPreference: {
+    patterns: ['shift', 'shift preference', 'preferred shift', 'work shift', 'working hours', 'shift timing'],
+    score: { label: 10, placeholder: 5, ariaLabel: 8, name: 6, id: 4 },
+  },
+  expectedJoiningDate: {
+    patterns: ['expected joining', 'joining date', 'available from', 'earliest start', 'expected joining date', 'when can you join', 'start date'],
+    score: { label: 10, placeholder: 5, ariaLabel: 8, name: 6, id: 4 },
+  },
+  preferredIndustry: {
+    patterns: ['preferred industry', 'desired industry', 'industry preference', 'target industry', 'industry'],
+    score: { label: 10, placeholder: 5, ariaLabel: 8, name: 6, id: 4 },
+  },
+
+  // === LEGAL ===
+  drivingLicense: {
+    patterns: ['driving license', 'driver license', 'dl number', 'driving licence', 'driver licence', 'license number'],
+    score: { label: 10, placeholder: 5, ariaLabel: 8, name: 6, id: 4 },
+  },
+
+  // === EEO / DEMOGRAPHIC ===
+  ethnicity: {
+    patterns: ['ethnicity', 'ethnic background', 'ethnic origin', 'race', 'racial background'],
+    score: { label: 10, placeholder: 5, ariaLabel: 8, name: 6, id: 4 },
+  },
+  disabilityStatus: {
+    patterns: ['disability', 'disability status', 'differently abled', 'person with disability', 'pwd', 'handicapped'],
+    score: { label: 10, placeholder: 5, ariaLabel: 8, name: 6, id: 4 },
+  },
+  veteranStatus: {
+    patterns: ['veteran', 'veteran status', 'military veteran', 'ex military', 'armed forces', 'military service'],
+    score: { label: 10, placeholder: 5, ariaLabel: 8, name: 6, id: 4 },
+  },
+
+  // === SOCIAL / PERSONAL ===
+  hobbies: {
+    patterns: ['hobbies', 'hobby', 'interests', 'hobbies interests', 'personal interests', 'extracurricular', 'activities', 'extra curricular'],
+    score: { label: 10, placeholder: 5, ariaLabel: 8, name: 6, id: 4 },
+  },
+  volunteerWork: {
+    patterns: ['volunteer', 'volunteering', 'volunteer work', 'community service', 'social work', 'ngo'],
+    score: { label: 10, placeholder: 5, ariaLabel: 8, name: 6, id: 4 },
+  },
+
+  // === REFERENCES ===
+  referenceName: {
+    patterns: ['reference name', 'referral name', 'referrer name', 'referee name', 'reference 1 name'],
+    score: { label: 10, placeholder: 5, ariaLabel: 8, name: 6, id: 4 },
+  },
+  referenceEmail: {
+    patterns: ['reference email', 'referral email', 'referrer email', 'referee email', 'reference 1 email'],
+    score: { label: 10, placeholder: 5, ariaLabel: 8, name: 6, id: 4 },
+  },
+  referencePhone: {
+    patterns: ['reference phone', 'referral phone', 'referrer phone', 'referee phone', 'reference contact'],
+    score: { label: 10, placeholder: 5, ariaLabel: 8, name: 6, id: 4 },
+  },
+  referenceCompany: {
+    patterns: ['reference company', 'referrer company', 'reference organization', 'referee company'],
+    score: { label: 10, placeholder: 5, ariaLabel: 8, name: 6, id: 4 },
+  },
+  referenceRelationship: {
+    patterns: ['reference relationship', 'relationship with reference', 'how do you know', 'relation', 'referee relationship'],
+    score: { label: 10, placeholder: 5, ariaLabel: 8, name: 6, id: 4 },
+  },
+  referralCode: {
+    patterns: ['referral code', 'referral', 'employee referral', 'referral id', 'referral source', 'how did you hear'],
+    score: { label: 10, placeholder: 5, ariaLabel: 8, name: 6, id: 4 },
+  },
+
+  // === ADDITIONAL ===
+  additionalInfo: {
+    patterns: ['additional information', 'additional info', 'anything else', 'other information', 'comments', 'remarks', 'additional comments'],
+    score: { label: 10, placeholder: 5, ariaLabel: 8, name: 6, id: 4 },
+  },
+
+  // === CHECKBOXES ===
+  agreeTerms: {
+    patterns: ['agree', 'terms', 'terms and conditions', 'i agree', 'accept terms', 'terms of service', 'terms of use'],
+    score: { label: 10, placeholder: 5, ariaLabel: 8, name: 6, id: 4 },
+  },
+  willingToRelocate: {
+    patterns: ['willing to relocate', 'open to relocation', 'relocation ok'],
+    score: { label: 10, placeholder: 5, ariaLabel: 8, name: 6, id: 4 },
+  },
+  willingToTravel: {
+    patterns: ['willing to travel', 'travel required', 'business travel', 'open to travel'],
+    score: { label: 10, placeholder: 5, ariaLabel: 8, name: 6, id: 4 },
+  },
+  consentBackgroundCheck: {
+    patterns: ['background check', 'consent background', 'authorize background check', 'agree to background'],
     score: { label: 10, placeholder: 5, ariaLabel: 8, name: 6, id: 4 },
   },
 };
@@ -298,10 +560,10 @@ function detectNameGroup(elements) {
 
 export function detectFields() {
   const elements = document.querySelectorAll(
-    'input:not([type="hidden"]):not([type="submit"]):not([type="button"]):not([type="file"]):not([type="image"]):not([type="checkbox"]):not([type="radio"]), textarea, select, [contenteditable="true"]'
+    'input:not([type="hidden"]):not([type="submit"]):not([type="button"]):not([type="file"]):not([type="image"]), textarea, select, [contenteditable="true"]'
   );
 
-  const visibleElements = Array.from(elements).filter((el) => isVisible(el) && !el.disabled && !el.readOnly);
+  const visibleElements = Array.from(elements).filter((el) => isVisible(el) && !el.disabled);
   const nameAssignments = detectNameGroup(visibleElements);
   const usedTypes = new Set();
   const detectedFields = [];
@@ -327,6 +589,9 @@ export function detectFields() {
     'fullName', 'firstName', 'middleName', 'lastName',
     'email', 'phone', 'bio', 'gender', 'dateOfBirth',
     'country', 'state', 'city', 'postalCode', 'address',
+    'nationality', 'maritalStatus', 'pronouns', 'age',
+    'currentCompany', 'currentRole', 'preferredRole',
+    'yearsOfExperience', 'noticePeriod', 'currentCTC', 'expectedCTC',
   ]);
 
   // Second pass: detect remaining fields via scoring

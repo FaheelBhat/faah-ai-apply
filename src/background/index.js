@@ -1,5 +1,6 @@
 import { callAI, extractProfileFromResume } from '../ai/gemini.js';
 import { buildQuestionPrompt, buildCoverLetterPrompt, buildSummaryPrompt } from '../ai/prompts.js';
+import { routeAIRequest, getAvailableProviders } from '../providers/providerRouter.js';
 
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   if (message.action === 'GENERATE_AI_ANSWER') {
@@ -45,32 +46,65 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   }
 
   if (message.action === 'GET_API_STATUS') {
-    chrome.storage.local.get(['faah_api_key', 'faah_profile'], (result) => {
+    chrome.storage.local.get(['faah_api_key', 'faah_profile', 'faah_settings'], (result) => {
       sendResponse({
         hasApiKey: !!result.faah_api_key,
         hasProfile: !!result.faah_profile?.fullName,
+        aiMode: result.faah_settings?.aiMode || 'api',
       });
     });
     return true;
   }
+
+  // Sidebar AI request — generic prompt routing
+  if (message.action === 'SIDEBAR_AI_REQUEST') {
+    handleSidebarAIRequest(message.data).then(sendResponse).catch((err) => {
+      sendResponse({ error: err.message });
+    });
+    return true;
+  }
+
+  // Get available browser session providers
+  if (message.action === 'GET_AI_PROVIDERS') {
+    getAvailableProviders().then(sendResponse).catch(() => sendResponse([]));
+    return true;
+  }
 });
+
+async function getSettingsAndKey() {
+  const result = await chrome.storage.local.get(['faah_settings', 'faah_api_key']);
+  return {
+    settings: result.faah_settings || {},
+    apiKey: result.faah_api_key || '',
+  };
+}
 
 async function handleGenerateAnswer(data) {
   const { question, profile, resumeText, jobDescription, apiKey } = data;
   const prompt = buildQuestionPrompt(question, profile, resumeText, jobDescription);
-  return await callAI(prompt, apiKey);
+  const { settings } = await getSettingsAndKey();
+  return await routeAIRequest(prompt, settings, apiKey);
 }
 
 async function handleCoverLetter(data) {
   const { profile, resumeText, jobDescription, apiKey } = data;
   const prompt = buildCoverLetterPrompt(profile, resumeText, jobDescription);
-  return await callAI(prompt, apiKey);
+  const { settings } = await getSettingsAndKey();
+  return await routeAIRequest(prompt, settings, apiKey);
 }
 
 async function handleSummary(data) {
   const { profile, resumeText, jobDescription, apiKey } = data;
   const prompt = buildSummaryPrompt(profile, resumeText, jobDescription);
-  return await callAI(prompt, apiKey);
+  const { settings } = await getSettingsAndKey();
+  return await routeAIRequest(prompt, settings, apiKey);
+}
+
+async function handleSidebarAIRequest(data) {
+  const { prompt, apiKey: overrideKey } = data;
+  if (!prompt) throw new Error('No prompt provided.');
+  const { settings, apiKey } = await getSettingsAndKey();
+  return await routeAIRequest(prompt, settings, overrideKey || apiKey);
 }
 
 chrome.runtime.onInstalled.addListener((details) => {
@@ -82,6 +116,8 @@ chrome.runtime.onInstalled.addListener((details) => {
         enableAI: true,
         humanLikeTyping: true,
         tokenLimit: 100000,
+        aiMode: 'api',
+        aiProvider: 'auto',
       },
     });
   }

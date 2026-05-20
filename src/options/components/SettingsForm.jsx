@@ -18,17 +18,87 @@ export default function SettingsForm({ settings, onUpdateSettings, apiKey, onApi
     <div className="space-y-6">
       <h2 className="text-lg font-semibold text-white mb-4">Settings</h2>
 
-      {/* API Key Section */}
+      {/* AI Mode Section */}
+      <div className="card">
+        <h3 className="text-sm font-semibold text-white mb-3 flex items-center gap-2">
+          <svg className="w-4 h-4 text-brand-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            <path strokeLinecap="round" strokeLinejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" />
+          </svg>
+          AI Mode
+        </h3>
+        <p className="text-xs text-dark-400 mb-3">
+          Choose how AI answers are generated. API mode uses your API key. Browser Session uses your logged-in AI tabs.
+        </p>
+
+        <div className="grid grid-cols-2 gap-2 mb-4">
+          <button
+            onClick={() => onUpdateSettings('aiMode', 'api')}
+            className={`p-3 rounded-lg border text-sm font-medium transition-all text-left ${
+              (settings.aiMode || 'api') === 'api'
+                ? 'border-brand-500 bg-brand-500/10 text-brand-400'
+                : 'border-dark-700 bg-dark-800 text-dark-400 hover:border-dark-600'
+            }`}
+          >
+            <span className="block font-semibold">API Mode</span>
+            <span className="text-xs opacity-70">Use API key (Groq / Gemini)</span>
+          </button>
+          <button
+            onClick={() => onUpdateSettings('aiMode', 'browser')}
+            className={`p-3 rounded-lg border text-sm font-medium transition-all text-left ${
+              settings.aiMode === 'browser'
+                ? 'border-emerald-500 bg-emerald-500/10 text-emerald-400'
+                : 'border-dark-700 bg-dark-800 text-dark-400 hover:border-dark-600'
+            }`}
+          >
+            <span className="block font-semibold">Browser Session</span>
+            <span className="text-xs opacity-70">Use logged-in AI tabs</span>
+          </button>
+        </div>
+
+        {settings.aiMode === 'browser' && (
+          <div>
+            <label className="input-label">AI Provider</label>
+            <select
+              className="input-field"
+              value={settings.aiProvider || 'auto'}
+              onChange={(e) => onUpdateSettings('aiProvider', e.target.value)}
+            >
+              <option value="auto">Auto (Smart Routing)</option>
+              <option value="gemini">Gemini</option>
+              <option value="chatgpt">ChatGPT</option>
+              <option value="claude">Claude</option>
+              <option value="perplexity">Perplexity</option>
+            </select>
+            <p className="text-xs text-dark-500 mt-1">
+              {(settings.aiProvider || 'auto') === 'auto'
+                ? 'Auto routes: Job apps → Gemini, Coding → ChatGPT, Research → Perplexity, Reasoning → Claude'
+                : `Will use your open ${settings.aiProvider} tab. Make sure you're logged in.`}
+            </p>
+            <div className="mt-3 p-3 bg-dark-800 rounded-lg">
+              <p className="text-xs text-dark-400 leading-relaxed">
+                <strong className="text-emerald-400">How it works:</strong> Open any supported AI website in a browser tab and stay logged in.
+                The extension will inject prompts into the chat and capture responses — <strong className="text-dark-200">no API key needed</strong>.
+                <br /><br />
+                <strong className="text-dark-200">Supported:</strong> Gemini, ChatGPT, Claude, Perplexity
+              </p>
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* API Key Section — shown prominently in API mode, compact in browser mode */}
       <div className="card">
         <h3 className="text-sm font-semibold text-white mb-3 flex items-center gap-2">
           <svg className="w-4 h-4 text-brand-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 5.25a3 3 0 013 3m3 0a6 6 0 01-7.029 5.912c-.563-.097-1.159.026-1.563.43L10.5 17.25H8.25v2.25H6v2.25H2.25v-2.818c0-.597.237-1.17.659-1.591l6.499-6.499c.404-.404.527-1 .43-1.563A6 6 0 1121.75 8.25z" />
           </svg>
-          AI Provider (BYOK)
+          API Provider {settings.aiMode === 'browser' && <span className="text-xs text-dark-500 font-normal">(fallback)</span>}
         </h3>
-        <p className="text-xs text-dark-400 mb-3">
-          Bring Your Own Key — supports Groq (free, fast) and Google Gemini. Provider is auto-detected from key prefix.
-        </p>
+        {settings.aiMode !== 'browser' && (
+          <p className="text-xs text-dark-400 mb-3">
+            Bring Your Own Key — supports Groq (free, fast) and Google Gemini. Provider is auto-detected from key prefix.
+          </p>
+        )}
         <div>
           <label className="input-label">API Key</label>
           <input
@@ -45,19 +115,21 @@ export default function SettingsForm({ settings, onUpdateSettings, apiKey, onApi
             Provider: <span className="text-dark-200">{detectedProvider}</span>
           </span>
         </div>
-        <div className="mt-3 p-3 bg-dark-800 rounded-lg">
-          <p className="text-xs text-dark-400 leading-relaxed">
-            <strong className="text-dark-200">Groq (recommended):</strong> Free tier, fast inference, low cost. Get key at{' '}
-            <a href="https://console.groq.com/keys" target="_blank" rel="noreferrer" className="text-brand-400 hover:underline">
-              console.groq.com/keys
-            </a>
-            <br />
-            <strong className="text-dark-200">Gemini:</strong> Google AI, free tier available. Get key at{' '}
-            <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noreferrer" className="text-brand-400 hover:underline">
-              aistudio.google.com
-            </a>
-          </p>
-        </div>
+        {settings.aiMode !== 'browser' && (
+          <div className="mt-3 p-3 bg-dark-800 rounded-lg">
+            <p className="text-xs text-dark-400 leading-relaxed">
+              <strong className="text-dark-200">Groq (recommended):</strong> Free tier, fast inference, low cost. Get key at{' '}
+              <a href="https://console.groq.com/keys" target="_blank" rel="noreferrer" className="text-brand-400 hover:underline">
+                console.groq.com/keys
+              </a>
+              <br />
+              <strong className="text-dark-200">Gemini:</strong> Google AI, free tier available. Get key at{' '}
+              <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noreferrer" className="text-brand-400 hover:underline">
+                aistudio.google.com
+              </a>
+            </p>
+          </div>
+        )}
       </div>
 
       {/* Token Usage Section */}

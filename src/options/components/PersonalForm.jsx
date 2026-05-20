@@ -129,6 +129,99 @@ export default function PersonalForm({ profile, onUpdate }) {
             onChange={(e) => onUpdate('languages', e.target.value)}
           />
         </div>
+
+        <div>
+          <label className="input-label">Age</label>
+          <input
+            type="number"
+            className="input-field"
+            placeholder="25"
+            value={profile.age}
+            onChange={(e) => onUpdate('age', e.target.value)}
+          />
+        </div>
+
+        <div>
+          <label className="input-label">Pronouns</label>
+          <input
+            type="text"
+            className="input-field"
+            placeholder="he/him, she/her, they/them"
+            value={profile.pronouns}
+            onChange={(e) => onUpdate('pronouns', e.target.value)}
+          />
+        </div>
+
+        <div>
+          <label className="input-label">Marital Status</label>
+          <select
+            className="input-field"
+            value={profile.maritalStatus}
+            onChange={(e) => onUpdate('maritalStatus', e.target.value)}
+          >
+            <option value="">Select Status</option>
+            <option value="Single">Single</option>
+            <option value="Married">Married</option>
+            <option value="Divorced">Divorced</option>
+            <option value="Widowed">Widowed</option>
+            <option value="Prefer not to say">Prefer not to say</option>
+          </select>
+        </div>
+
+        <div>
+          <label className="input-label">Nationality</label>
+          <input
+            type="text"
+            className="input-field"
+            placeholder="Indian"
+            value={profile.nationality}
+            onChange={(e) => onUpdate('nationality', e.target.value)}
+          />
+        </div>
+
+        <div>
+          <label className="input-label">Address Line 2</label>
+          <input
+            type="text"
+            className="input-field"
+            placeholder="Apt 4B, Floor 2"
+            value={profile.addressLine2}
+            onChange={(e) => onUpdate('addressLine2', e.target.value)}
+          />
+        </div>
+
+        <div>
+          <label className="input-label">Landmark</label>
+          <input
+            type="text"
+            className="input-field"
+            placeholder="Near Central Park"
+            value={profile.landmark}
+            onChange={(e) => onUpdate('landmark', e.target.value)}
+          />
+        </div>
+
+        <div>
+          <label className="input-label">Hometown</label>
+          <input
+            type="text"
+            className="input-field"
+            placeholder="Delhi"
+            value={profile.hometown}
+            onChange={(e) => onUpdate('hometown', e.target.value)}
+          />
+        </div>
+
+        <div>
+          <label className="input-label">Timezone</label>
+          <input
+            type="text"
+            className="input-field"
+            placeholder="IST (UTC+5:30)"
+            value={profile.timezone}
+            onChange={(e) => onUpdate('timezone', e.target.value)}
+          />
+        </div>
       </div>
 
       <div>

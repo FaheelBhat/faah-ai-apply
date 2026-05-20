@@ -2,8 +2,12 @@ import { detectFields } from './fieldDetector.js';
 import { fillField, getProfileValue } from './fieldFiller.js';
 import { detectQuestions } from './questionDetector.js';
 import { extractJobDescription } from './jobExtractor.js';
+import { initSidebar } from './sidebar.js';
 
 let isProcessing = false;
+
+// Initialize AI sidebar
+try { initSidebar(); } catch (e) { console.warn('[Faah AI] Sidebar init failed:', e); }
 
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   if (message.action === 'FILL_FORM') {

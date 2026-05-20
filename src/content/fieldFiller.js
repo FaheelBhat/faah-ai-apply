@@ -281,11 +281,22 @@ function isSearchableDropdown(element) {
 }
 
 export async function fillField(element, value, settings = {}) {
-  if (!element || !value) return false;
+  if (!element) return false;
 
   const { humanLikeTyping = false, autofillDelay = 50 } = settings;
 
   try {
+    // Handle checkboxes and radio buttons
+    if (element.type === 'checkbox' || element.type === 'radio') {
+      if (!element.checked) {
+        element.click();
+        element.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+      return true;
+    }
+
+    if (!value) return false;
+
     if (element.getAttribute('contenteditable') === 'true') {
       fillContentEditable(element, value);
       return true;
@@ -354,12 +365,97 @@ export function getProfileValue(fieldType, profile) {
     currentRole: profile.currentRole,
     yearsOfExperience: profile.yearsOfExperience,
     salaryExpectations: profile.salaryExpectations,
+    currentCTC: profile.currentCTC || profile.salaryExpectations,
+    expectedCTC: profile.expectedCTC || profile.salaryExpectations,
+    preferredLocation: profile.preferredLocation || profile.city,
     noticePeriod: profile.noticePeriod,
     workAuthorization: profile.workAuthorization,
     certifications: profile.certifications,
     communicationChannel: profile.communicationChannel || 'Email',
     languages: profile.languages,
     dateOfBirth: profile.dateOfBirth,
+
+    // Extended personal
+    nickname: profile.fullName,
+    alternateEmail: profile.email,
+    alternatePhone: profile.phone,
+    age: profile.age || '',
+    pronouns: profile.pronouns || '',
+    maritalStatus: profile.maritalStatus || '',
+    nationality: profile.nationality || profile.country,
+
+    // Extended address
+    addressLine2: profile.addressLine2 || '',
+    landmark: profile.landmark || '',
+    hometown: profile.hometown || profile.city,
+    timezone: profile.timezone || '',
+
+    // Extended professional links
+    behance: profile.behance || '',
+    dribbble: profile.dribbble || '',
+    kaggle: profile.kaggle || '',
+    medium: profile.medium || '',
+    devto: profile.devto || '',
+    stackoverflow: profile.stackoverflow || '',
+    leetcode: profile.leetcode || '',
+    hackerrank: profile.hackerrank || '',
+    codechef: profile.codechef || '',
+    codeforces: profile.codeforces || '',
+    youtube: profile.youtube || '',
+
+    // Extended education
+    degree: profile.degree || profile.education,
+    cgpa: profile.cgpa || '',
+    percentage: profile.percentage || profile.cgpa || '',
+    graduationYear: profile.graduationYear || '',
+    achievements: profile.achievements || '',
+
+    // Extended experience
+    employmentType: profile.employmentType || 'Full Time',
+    experienceMonths: profile.experienceMonths || '',
+    responsibilities: profile.responsibilities || '',
+
+    // Extended skills
+    softSkills: profile.softSkills || '',
+    programmingLanguages: profile.programmingLanguages || profile.skills,
+    frameworks: profile.frameworks || '',
+    tools: profile.tools || '',
+
+    // Job preferences
+    relocation: profile.relocation || 'Yes',
+    workMode: profile.workMode || '',
+    shiftPreference: profile.shiftPreference || '',
+    expectedJoiningDate: profile.expectedJoiningDate || profile.noticePeriod,
+    preferredIndustry: profile.preferredIndustry || '',
+
+    // Legal
+    drivingLicense: profile.drivingLicense || '',
+
+    // EEO / Demographic
+    ethnicity: profile.ethnicity || '',
+    disabilityStatus: profile.disabilityStatus || '',
+    veteranStatus: profile.veteranStatus || '',
+
+    // Social
+    hobbies: profile.hobbies || '',
+    volunteerWork: profile.volunteerWork || '',
+
+    // References
+    referenceName: profile.referenceName || '',
+    referenceEmail: profile.referenceEmail || '',
+    referencePhone: profile.referencePhone || '',
+    referenceCompany: profile.referenceCompany || '',
+    referenceRelationship: profile.referenceRelationship || '',
+    referralCode: profile.referralCode || '',
+
+    // Additional
+    additionalInfo: profile.additionalInfo || '',
+
+    // Checkboxes (always return truthy to trigger checking)
+    agreeTerms: 'yes',
+    willingToRelocate: profile.relocation || 'yes',
+    willingToTravel: 'yes',
+    consentBackgroundCheck: 'yes',
   };
 
   return map[fieldType] || '';
